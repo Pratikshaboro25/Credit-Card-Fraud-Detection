@@ -4,7 +4,7 @@
 
 FraudLens scores card transactions for fraud risk and routes each one to **approve**, **manual review** or **flag for potential rejection**. It runs on the public ULB/Worldline dataset of real (anonymised) European card transactions. Transactions are put in time order: models are trained on the earliest 60%, tuned on the next 20% and evaluated once on the last, untouched 20%. A Streamlit dashboard shows the results, explains individual scores and lets you test thresholds and cost assumptions.
 
-**Live demo:** _link will be added after deployment to Streamlit Community Cloud_
+**Live demo:** [Open FraudLens](https://fraudlens-pratiksha.streamlit.app/) (hosted on Streamlit Community Cloud)
 
 ![Executive risk overview](docs/screenshots/1_executive_overview.png)
 
@@ -154,7 +154,6 @@ python -m pytest            # add -m "not slow" to skip the end-to-end pipeline 
 
 **Getting the raw data.** Download `creditcard.csv` (about 144 MB) from [Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) and place it at `data/raw/creditcard.csv` (or keep the Kaggle zip as `data/raw/creditcardfraud.zip` and the pipeline will extract it). The raw file is not committed. The pipeline refuses to run unless its MD5 is `e90efcb83d69faf99fcab8b0255024de`. Results are reproducible: seed 42, pinned dependency versions and a deterministic split.
 
-**Deploying.** On [Streamlit Community Cloud](https://share.streamlit.io), point a new app at this repository with main file `app/streamlit_app.py`. It installs `requirements.txt`, needs no secrets or paid APIs, and reads the committed results in `data/processed`.
 
 ## Project structure
 

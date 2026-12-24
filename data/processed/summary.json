@@ -1,0 +1,189 @@
+{
+  "dataset": {
+    "source": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+    "licence": "DbCL v1.0",
+    "md5": "e90efcb83d69faf99fcab8b0255024de",
+    "validation": {
+      "rows": 284807,
+      "frauds": 492,
+      "missing_values": 0,
+      "duplicate_rows": 1081,
+      "duplicate_frauds": 19,
+      "negative_amounts": 0,
+      "zero_amounts": 1825,
+      "time_min": 0.0,
+      "time_max": 172792.0,
+      "time_monotonic": true
+    },
+    "rows_after_dedup": 283726
+  },
+  "splits": [
+    {
+      "split": "train",
+      "transactions": 170235,
+      "frauds": 342.0,
+      "fraud_rate": 0.002009,
+      "from_hour": 0.0,
+      "to_hour": 33.442222,
+      "fraud_amount": 38632.63
+    },
+    {
+      "split": "valid",
+      "transactions": 56745,
+      "frauds": 57.0,
+      "fraud_rate": 0.001004,
+      "from_hour": 33.4425,
+      "to_hour": 40.3425,
+      "fraud_amount": 12231.09
+    },
+    {
+      "split": "test",
+      "transactions": 56746,
+      "frauds": 74.0,
+      "fraud_rate": 0.001304,
+      "from_hour": 40.342778,
+      "to_hour": 47.997778,
+      "fraud_amount": 7727.67
+    }
+  ],
+  "selected_model": "Random Forest + class weights",
+  "selection_rule": "highest validation Average Precision",
+  "explanation_units": "uncalibrated risk score",
+  "f1_threshold": 0.346496,
+  "policy": {
+    "t_review": 0.033258,
+    "t_reject": 0.346496,
+    "costs": {
+      "review_cost": 5.0,
+      "false_decline_cost": 25.0,
+      "fraud_loss_share": 1.0,
+      "review_catch_rate": 1.0
+    },
+    "validation": {
+      "transactions": 56745,
+      "frauds": 57,
+      "approved": 56564,
+      "reviewed": 136,
+      "rejected": 45,
+      "fraud_approved": 9,
+      "fraud_reviewed": 5,
+      "fraud_rejected": 43,
+      "legit_reviewed": 131,
+      "legit_rejected": 2,
+      "fraud_amount_total": 12231.09,
+      "fraud_amount_missed": 3026.1,
+      "cost_fraud_loss": 3026.1,
+      "cost_reviews": 680.0,
+      "cost_false_declines": 50.0,
+      "cost_total": 3756.1,
+      "cost_no_model": 12231.09,
+      "fraud_flagged": 48,
+      "fraud_flagged_rate": 0.8421052631578947,
+      "fraud_prevented_expected": 48.0,
+      "fraud_missed_expected": 9.0,
+      "fraud_prevented_rate_expected": 0.8421052631578947
+    },
+    "test": {
+      "transactions": 56746,
+      "frauds": 74,
+      "approved": 56554,
+      "reviewed": 130,
+      "rejected": 62,
+      "fraud_approved": 11,
+      "fraud_reviewed": 7,
+      "fraud_rejected": 56,
+      "legit_reviewed": 123,
+      "legit_rejected": 6,
+      "fraud_amount_total": 7727.67,
+      "fraud_amount_missed": 2362.2,
+      "cost_fraud_loss": 2362.2,
+      "cost_reviews": 650.0,
+      "cost_false_declines": 150.0,
+      "cost_total": 3162.2,
+      "cost_no_model": 7727.67,
+      "fraud_flagged": 63,
+      "fraud_flagged_rate": 0.8513513513513513,
+      "fraud_prevented_expected": 63.0,
+      "fraud_missed_expected": 11.0,
+      "fraud_prevented_rate_expected": 0.8513513513513513
+    }
+  },
+  "test_metrics_selected": {
+    "model": "Random Forest + class weights",
+    "family": "Random Forest",
+    "imbalance": "class weights",
+    "split": "test",
+    "average_precision": 0.815914,
+    "roc_auc": 0.951552,
+    "prevalence": 0.001304,
+    "threshold": 0.346496,
+    "precision": 0.903226,
+    "recall": 0.756757,
+    "f1": 0.823529,
+    "tp": 56,
+    "fp": 6,
+    "tn": 56666,
+    "fn": 18,
+    "flagged": 62,
+    "fit_seconds": 161.9
+  },
+  "seed": 42,
+  "uncertainty": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "test_frauds": 74,
+    "selected_average_precision": {
+      "low": 0.735389,
+      "high": 0.891276
+    },
+    "selected_recall_at_f1_threshold": {
+      "low": 0.657865,
+      "high": 0.852481
+    },
+    "selected_precision_at_f1_threshold": {
+      "low": 0.828112,
+      "high": 0.968762
+    },
+    "ap_difference_vs": {
+      "Baseline (amount + hour)": {
+        "low": 0.732746,
+        "high": 0.888115,
+        "share_selected_better": 1.0
+      },
+      "Logistic Regression": {
+        "low": 0.061258,
+        "high": 0.184568,
+        "share_selected_better": 1.0
+      },
+      "Logistic Regression + class weights": {
+        "low": 0.00571,
+        "high": 0.085431,
+        "share_selected_better": 0.995
+      },
+      "Logistic Regression + SMOTE": {
+        "low": 0.008675,
+        "high": 0.084509,
+        "share_selected_better": 0.996
+      },
+      "Random Forest": {
+        "low": 0.000229,
+        "high": 0.046022,
+        "share_selected_better": 0.975
+      },
+      "Random Forest + SMOTE": {
+        "low": -0.022183,
+        "high": 0.008165,
+        "share_selected_better": 0.234
+      },
+      "LightGBM": {
+        "low": -0.002806,
+        "high": 0.062712,
+        "share_selected_better": 0.962
+      }
+    },
+    "policy_fraud_flagged_rate": {
+      "low": 0.769203,
+      "high": 0.926471
+    }
+  }
+}

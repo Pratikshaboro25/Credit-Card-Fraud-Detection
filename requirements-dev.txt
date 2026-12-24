@@ -1,0 +1,8 @@
+-r requirements.txt
+# Training pipeline, tests and lint
+duckdb==2.0.1
+scipy==1.18.1
+imbalanced-learn==0.14.2
+lightgbm==4.7.0
+pytest==9.2.0
+ruff==0.17.8
